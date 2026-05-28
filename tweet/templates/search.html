@@ -1,0 +1,121 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Search Results
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- Heading -->
+    <h2 class="text-center mb-4">
+        Search Results for "{{ query }}"
+    </h2>
+
+    <!-- Search Form -->
+    <form method="GET" action="{% url 'search' %}" class="d-flex mb-5">
+
+        <input 
+            class="form-control me-2"
+            type="search"
+            name="q"
+            placeholder="Search users or tweets"
+            value="{{ query }}"
+        >
+
+        <button class="btn btn-success" type="submit">
+            Search
+        </button>
+
+    </form>
+
+    <!-- Users Section -->
+    <h3 class="mb-3">Users</h3>
+
+    <div class="row">
+
+        {% for user in users %}
+
+        <div class="col-md-3">
+
+            <div class="card bg-dark text-white mb-4 shadow">
+
+                <div class="card-body">
+
+                    <h4 class="card-title">
+                        {{ user.username }}
+                    </h4>
+
+                    <p class="card-text">
+                        User Profile
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p>No users found</p>
+
+        {% endfor %}
+
+    </div>
+
+    <hr class="my-5">
+
+    <!-- Tweets Section -->
+    <h3 class="mb-4">Tweets</h3>
+
+    <div class="row">
+
+        {% for tweet in tweets %}
+
+        <div class="col-md-4">
+
+            <div class="card bg-dark text-white mb-4 shadow">
+
+                {% if tweet.photo %}
+                <img 
+                    src="{{ tweet.photo.url }}" 
+                    class="card-img-top"
+                    alt="Tweet Image"
+                    style="height: 350px; object-fit: cover;"
+                >
+                {% endif %}
+
+                <div class="card-body">
+
+                    <h4 class="card-title">
+                        {{ tweet.user.username }}
+                    </h4>
+
+                    <p class="card-text">
+                        {{ tweet.text }}
+                    </p>
+
+                    <small class="text-muted">
+                        {{ tweet.created_at }}
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p>No tweets found</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
+</html>
